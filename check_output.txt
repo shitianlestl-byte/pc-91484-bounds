@@ -1,0 +1,380 @@
+PC-91484 | Local verification transcript, 31 December 2026 UTC
+Python 3.10.6 | Lean 4.12.0 | Z3 5.5.0 | python-flint 0.9.0
+
+independent.py --cross
+Ratio Jacobian, quadratic norm, exact quotient, both endpoints: OK
+P: 57 blocks, 6904 integer terms
+Jacobian, Sylvester determinant and division agree.
+P: 6904 terms, 57 blocks, 35 powers.
+All terms agree with the reference calculation
+
+verify.py
+Jacobian, Sylvester determinant and division agree.
+P: 6904 terms, 57 blocks, 35 powers.
+N tests: 34 nonzero coefficients: 69026 minimum absolute: 36864
+O tests: 39 nonzero coefficients: 266333 minimum absolute: 36864
+N-low tests: 1 nonzero coefficients: 4557 minimum absolute: 1194225281648115283941748899840
+N-1 tests: 1 nonzero coefficients: 4620 minimum absolute: 813107773440
+N-2 tests: 1 nonzero coefficients: 4620 minimum absolute: 813107773440
+N-high tests: 1 nonzero coefficients: 715 minimum absolute: 23250410319904768
+Example in the uniqueness region: 20 sign changes.
+N admissible short sign patterns: 207 minimum changes: 10
+O admissible short sign patterns: 237 minimum changes: 10
+All exact checks passed.
+
+audit_obligations.py
+Z3 5.5.0
+unsat large_core
+unsat small_weight
+unsat large_weight
+unsat near_x
+unsat far_y
+unsat ratio
+unsat middle_weight
+unsat crossing
+unsat N1_cover
+unsat N2_cover
+unsat pair_12_14
+unsat pair_14_16
+unsat pair_20_22
+unsat pair_22_24
+unsat pair_27_28
+unsat pair_8_9
+unsat pair_9_14
+unsat pair_9_11
+unsat pair_11_13
+unsat high9
+unsat linear_roots
+unsat endpoint
+unsat quadratic
+unsat variation_N
+unsat variation_O
+unsat critical_18
+unsat regular_18
+unsat average_18
+unsat critical_16
+unsat regular_16
+unsat average_16
+unsat critical_14
+unsat regular_14
+unsat average_14
+unsat critical_12
+unsat regular_12
+unsat average_12
+unsat critical_10
+unsat regular_10
+unsat average_10
+unsat critical_8
+unsat regular_8
+unsat average_8
+unsat barycentric_shape
+unsat step_real
+unsat shape
+unsat window
+unsat ratio_product
+unsat box_lower
+unsat box_upper
+unsat limb_mean
+unsat limb_range
+unsat limb_difference
+unsat limb_signs
+unsat mean_error
+Proved by unsatisfiability: 55
+
+obligations.py
+Z3 5.5.0
+unsat equilateral_geometry
+unsat reconstruction
+unsat log_flow
+unsat flow_to_y
+unsat second_moment
+unsat height_direction
+unsat stationary_flow
+unsat slow_E
+unsat delta_bounds
+unsat delta_times_E
+unsat height_monotone
+unsat E_increases_high
+unsat match_increase
+unsat one_small_cap
+unsat E_ratio
+unsat small_error
+unsat low_convexity
+unsat high_monotonicity
+unsat slope_identity
+unsat positive_slope_1
+unsat positive_slope_2
+unsat nonpositive_forces_small_high
+unsat newton_two
+unsat newton_three
+unsat newton_4
+unsat newton_5
+unsat ffprime
+unsat curvature_identity
+unsat curvature_coefficient
+unsat curvature_constant
+unsat curvature_negative
+unsat E_on_nonnegative_levels
+unsat E_overall
+unsat two_high_low_larger
+unsat two_high_growth
+unsat two_high_T
+unsat tie_low_height
+unsat tie_high_E
+unsat tie_stationary_slope
+unsat tie_pair_cancellation
+unsat tie_pair_limit
+unsat branch_scale
+unsat general_geometry
+unsat compact_window
+unsat axis_signs
+unsat reflection_parameter
+unsat reflection_C
+unsat reflection_factor
+unsat reflection_distance
+unsat reflection_Q3
+unsat reflection_positive
+unsat reflection_geometry
+unsat reflection_cubic
+unsat reflection_slope
+unsat joint_product
+unsat joint_window
+unsat contour_factor
+unsat edge_variation
+Passed 58
+
+Count.lean
+'PC91484.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC91484.singular' depends on axioms: [propext, Quot.sound]
+'PC91484.regular' depends on axioms: [propext, Quot.sound]
+'PC91484.nearby' depends on axioms: [propext, Quot.sound]
+
+Cover.lean
+'MassCover.found' depends on axioms: [propext, Quot.sound]
+'MassCover.noPath' depends on axioms: [propext, Quot.sound]
+
+Differences.lean
+'PC91484.discreteRolle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC91484.integerStep' depends on axioms: [propext, Quot.sound]
+'PC91484.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Joint.lean
+'Joint.twoAtMost' depends on axioms: [propext]
+'Joint.twoSimple' depends on axioms: [propext]
+'Joint.firstGroup' depends on axioms: [propext, Quot.sound]
+'Joint.otherGroup' depends on axioms: [propext, Quot.sound]
+'Joint.equilateral' depends on axioms: [propext, Quot.sound]
+'Joint.evenArc' depends on axioms: [propext, Quot.sound]
+'Joint.twoTied' depends on axioms: [propext, Quot.sound]
+'Joint.threeTied' depends on axioms: [propext, Quot.sound]
+'Joint.reflected' depends on axioms: [propext, Quot.sound]
+'Joint.physical' depends on axioms: [propext, Quot.sound]
+'Joint.sixthSingular' depends on axioms: [propext, Quot.sound]
+'Joint.sixthRegular' depends on axioms: [propext, Quot.sound]
+'Joint.sixthSmooth' depends on axioms: [propext, Quot.sound]
+'Joint.removeExterior' depends on axioms: [propext, Quot.sound]
+'Joint.ordinary' depends on axioms: [propext, Quot.sound]
+'Joint.strips' depends on axioms: [propext, Quot.sound]
+
+Iso.lean
+'Iso.determinantPositive' does not depend on any axioms
+'Iso.maskOK' depends on axioms: [propext]
+'Iso.strictTerm' does not depend on any axioms
+
+Mesh.lean
+'ShapeMesh.detect' depends on axioms: [propext, Quot.sound]
+'ShapeMesh.allClosed' does not depend on any axioms
+'ShapeMesh.noHole' depends on axioms: [propext, Quot.sound]
+
+Budget.lean
+'IsoBound.twelve' depends on axioms: [propext, Quot.sound]
+'IsoBound.sixteen' depends on axioms: [propext, Quot.sound]
+'IsoBound.hitBound' depends on axioms: [propext, Quot.sound]
+'IsoBound.seven' depends on axioms: [propext, Quot.sound]
+'IsoBound.nine' depends on axioms: [propext, Quot.sound]
+'IsoBound.twoLevels' depends on axioms: [propext, Quot.sound]
+'IsoBound.separated' depends on axioms: [propext, Quot.sound]
+
+Windows.lean
+'MassWindows.detect' depends on axioms: [propext, Quot.sound]
+'MassWindows.checked' does not depend on any axioms
+'MassWindows.complete' depends on axioms: [propext, Quot.sound]
+'MassWindows.parity' depends on axioms: [propext, Quot.sound]
+'MassWindows.reflectedSeven' depends on axioms: [propext, Quot.sound]
+
+check.ps1 -Compare
+Ratio Jacobian, quadratic norm, exact quotient, both endpoints: OK
+P: 57 blocks, 6904 integer terms
+controls-center.bin axis 0 entries 3663 shift 179 exact cross-check
+controls-center.bin axis 1 entries 3663 shift 237 exact cross-check
+controls-center.bin axis 2 entries 3663 shift 226 exact cross-check
+controls-region.bin axis 0 entries 241758 shift 191 exact cross-check
+controls-region.bin axis 1 entries 241758 shift 249 exact cross-check
+controls-region.bin axis 2 entries 241758 shift 243 exact cross-check
+level 1 cells 12 uncertain 12 compatible 16 elapsed 0.04s
+level 2 cells 48 uncertain 43 compatible 120 elapsed 0.09s
+level 3 cells 140 uncertain 63 compatible 86 elapsed 0.25s
+level 4 cells 164 uncertain 43 compatible 12 elapsed 0.45s
+level 5 cells 60 uncertain 31 compatible 10 elapsed 0.54s
+level 6 cells 60 uncertain 27 compatible 5 elapsed 0.62s
+level 7 cells 48 uncertain 25 compatible 0 elapsed 0.74s
+COVERED. Parameter boxes 532, shape controls per box 1
+level 1 cells 12 uncertain 12 compatible 16 elapsed 0.80s
+level 2 cells 48 uncertain 43 compatible 120 elapsed 3.61s
+level 3 cells 140 uncertain 68 compatible 119 elapsed 11.69s
+level 4 cells 184 uncertain 52 compatible 33 elapsed 24.17s
+level 5 cells 136 uncertain 62 compatible 16 elapsed 35.52s
+level 6 cells 104 uncertain 50 compatible 14 elapsed 42.04s
+level 7 cells 80 uncertain 49 compatible 9 elapsed 47.43s
+level 8 cells 56 uncertain 44 compatible 22 elapsed 52.31s
+level 9 cells 128 uncertain 103 compatible 10 elapsed 62.44s
+level 10 cells 60 uncertain 48 compatible 20 elapsed 66.43s
+level 11 cells 120 uncertain 99 compatible 2 elapsed 75.19s
+level 12 cells 24 uncertain 18 compatible 0 elapsed 77.60s
+COVERED. Parameter boxes 1092, shape controls per box 66
+
+charts.py
+Ratio Jacobian, quadratic norm, exact quotient, both endpoints: OK
+P: 57 blocks, 6904 integer terms
+N 34 69026
+O 39 266333
+N-low 1 4557
+N-1 1 4620
+N-2 1 4620
+N-high 1 715
+Verified 77 tests on 349871 nonzero coefficients
+
+family.py
+Ratio Jacobian, quadratic norm, exact quotient, both endpoints: OK
+P: 57 blocks, 6904 integer terms
+Triangle (150, 100, 10) H in [1,75], all positive masses
+depth 1 tests 12 undecided [4, 4, 4] compatible triples 16
+depth 2 tests 48 undecided [11, 16, 16] compatible triples 120
+depth 3 tests 140 undecided [18, 28, 17] compatible triples 86
+depth 4 tests 164 undecided [4, 27, 12] compatible triples 12
+depth 5 tests 60 undecided [3, 20, 8] compatible triples 10
+depth 6 tests 60 undecided [2, 13, 12] compatible triples 5
+depth 7 tests 48 undecided [2, 4, 19] compatible triples 0
+COVERED: 532 interval tests
+
+windows.py
+Ratio Jacobian, quadratic norm, exact quotient, both endpoints: OK
+P: 57 blocks, 6904 integer terms
+Cap 5 tests 455 leaves 228 depth 24
+Cap 2 tests 23 leaves 12 depth 6
+Both windows agree with the Lean cover.
+
+check.py
+python-flint 0.9.0
+Log derivatives, Jacobian, axis and base identities: OK
+Projection 0 degree 21, simple specialization, residual degree 14, terms 589 removed 7, shifts 3
+Projection 1 degree 21, simple specialization, residual degree 14, terms 2953 removed 7, shifts 6
+Projection 2 degree 21, simple specialization, residual degree 14, terms 2953 removed 7, shifts 6
+A tested 300 accepted by depth [0, 3, 26, 84, 72, 30, 7, 4]
+B tested 104 accepted by depth [3, 2, 5, 7, 12, 26, 24]
+C1 tested 20 accepted by depth [3, 3, 3, 3, 4]
+C2 tested 4 accepted by depth [4]
+C3 tested 32 accepted by depth [1, 8, 16]
+C4 tested 4 accepted by depth [4]
+C5 tested 4 accepted by depth [4]
+D1 tested 28 accepted by depth [2, 7, 2, 7, 4]
+D2 tested 16 accepted by depth [3, 2, 8]
+D3 tested 32 accepted by depth [1, 9, 11, 4]
+D4 tested 4 accepted by depth [4]
+D5 tested 4 accepted by depth [4]
+E1 tested 4 accepted by depth [4]
+E2 tested 4 accepted by depth [4]
+E3 tested 12 accepted by depth [2, 8]
+E4 tested 4 accepted by depth [4]
+E5 tested 4 accepted by depth [4]
+All certificates agree with Mesh.lean. 17 charts, 580 cells, 452 leaves.
+
+geometry.py
+unsat distance_difference
+unsat positive_factors
+unsat graph_slope
+unsat three_projections
+unsat tangent_test
+unsat peak_test
+unsat base_quadratic
+unsat base_increasing
+unsat base_large
+unsat side_threshold
+unsat axis_quartic_coefficients
+unsat axis_factor_large
+unsat high_chart
+unsat basic_range
+unsat rescale_radius
+unsat altitude_transform
+unsat last_substitution
+unsat tail_separation
+unsat two_radii
+unsat mass_threshold
+unsat right_window
+unsat reflected_window
+unsat reflected_change
+unsat apex_sign
+unsat denominator_leg
+Passed 25
+
+separation.py
+Vertical quartic: all 155 lower coefficients positive after multiplication
+Box 56207 229664 four faces and seven interior signs passed
+Box 77896 271855 four faces and seven interior signs passed
+Box 18606 405815 four faces and seven interior signs passed
+Box 7174 477578 four faces and seven interior signs passed
+At L=2.9, H=1.12 there are at least four physical stationary points
+
+isosceles.py
+negative constant support 12 degrees (5, 0, 1) min 16
+negative leading support 24 degrees (7, 0, 2) min 12
+positive at height zero support 24 degrees (9, 5, 0) min 16
+Lean input coefficients and derivatives: OK
+negative Sylvester support 726 degrees (51, 0, 13) min 217432719360
+Axis derivative: OK
+
+coefficients.py
+G at u=5/3 degree 5 4 positive coefficients 14 minimum 2250000
+minus G at small-R cap degree 11 4 positive coefficients 50 minimum 937500000
+minus G at large-R cap degree 6 4 positive coefficients 29 minimum 50000
+small-R slope degree 10 0 positive coefficients 9 minimum 10454652
+high above turn degree 4 0 positive coefficients 4 minimum 3
+low below turn degree 4 0 positive coefficients 4 minimum 2
+pair separation degree 8 0 positive coefficients 5 minimum 6
+two high threshold degree 8 0 positive coefficients 8 minimum 10
+one high threshold degree 8 0 positive coefficients 8 minimum 90
+
+scalene.py
+Ratio Jacobian, quadratic norm, exact quotient, both endpoints: OK
+P: 57 blocks, 6904 integer terms
+Stress example: at least 10 projected roots in each window
+Narrow interval example: at least 12 projected roots on axis 1
+Axis 1 exterior degree and edge sign tests passed
+Axis 2 exterior degree and edge sign tests passed
+Axis 3 exterior degree and edge sign tests passed
+depth 1 total 6 accepted (8,10) [0, 0] left [2, 2, 2] compatible 8
+depth 2 total 18 accepted (8,10) [0, 0] left [4, 4, 4] compatible 44
+depth 3 total 42 accepted (8,10) [12, 0] left [4, 4, 4] compatible 26
+depth 4 total 66 accepted (8,10) [18, 0] left [2, 2, 2] compatible 8
+depth 5 total 78 accepted (8,10) [3, 0] left [3, 3, 3] compatible 22
+depth 6 total 96 accepted (8,10) [6, 1] left [4, 4, 3] compatible 32
+depth 7 total 118 accepted (8,10) [8, 2] left [4, 5, 3] compatible 27
+depth 8 total 142 accepted (8,10) [6, 7] left [3, 5, 3] compatible 12
+depth 9 total 164 accepted (8,10) [5, 6] left [2, 4, 5] compatible 5
+depth 10 total 184 accepted (8,10) [4, 1] left [3, 5, 7] compatible 12
+depth 11 total 206 accepted (8,10) [6, 6] left [2, 2, 6] compatible 3
+depth 12 total 220 accepted (8,10) [5, 3] left [2, 2, 2] compatible 2
+depth 13 total 228 accepted (8,10) [3, 0] left [2, 2, 1] compatible 3
+depth 14 total 238 accepted (8,10) [1, 5] left [1, 2, 1] compatible 2
+depth 15 total 246 accepted (8,10) [1, 3] left [1, 2, 1] compatible 2
+depth 16 total 254 accepted (8,10) [1, 3] left [1, 2, 1] compatible 2
+depth 17 total 262 accepted (8,10) [1, 3] left [2, 1, 1] compatible 2
+depth 18 total 270 accepted (8,10) [0, 4] left [1, 1, 2] compatible 2
+depth 19 total 278 accepted (8,10) [3, 2] left [1, 1, 1] compatible 1
+depth 20 total 284 accepted (8,10) [1, 2] left [1, 1, 1] compatible 1
+depth 21 total 290 accepted (8,10) [1, 0] left [2, 2, 1] compatible 3
+depth 22 total 300 accepted (8,10) [1, 5] left [1, 2, 1] compatible 2
+depth 23 total 308 accepted (8,10) [1, 4] left [1, 1, 1] compatible 1
+depth 24 total 314 accepted (8,10) [1, 2] left [1, 1, 1] compatible 1
+depth 25 total 320 accepted (8,10) [1, 2] left [1, 1, 1] compatible 0
+COVERED. All positive mass triples. 320 tests.
