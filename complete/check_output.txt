@@ -1,0 +1,200 @@
+Physics Commons PC-91484. Author-supplied local checks for expert review.
+There is no official checking program for this problem.
+
+$ python -I verify.py
+Gaussian-integer certificate for PC-91484
+Data: squared opposite sides (20,21,22), masses (22,21,20), H=2
+Center denominator 1000000000000000000000000 polydisc radius numerator 100000000
+Minimum coordinate separation in integer units: 6229140028104656144753
+Disjoint contraction polydiscs: 138
+Linear coefficient checks: 1242
+Contraction row checks: 414
+Minimum floor of determinant bound divided by residual bound: 102551814
+Strictly inside, centered on the real space: [1, 2, 3, 4, 5, 6, 7]
+Strictly outside: 131
+All exact checks passed.
+
+$ python -I lean/check_lean.py
+Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+PASS Angles.lean
+PASS Frame.lean
+PASS Scale.lean
+PASS Estimates.lean
+PASS Mass.lean
+'Plummer.Frame.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Phase.lean
+PASS Lift.lean
+PASS Boundary.lean
+'Plummer.Lift.normalizedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Secant.lean
+'Plummer.vector_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Dominance.lean
+'Plummer.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Coordinates.lean
+'Plummer.Normalized.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Normalized.unique_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Escape.lean
+'Plummer.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.impossible_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Horizon.lean
+'Plummer.eliminate_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.scaled_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.no_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Compact.lean
+PASS Uniform.lean
+'Plummer.Compact.Family.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Nonzero.lean
+'Plummer.no_zero_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.line_at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Start.lean
+'Plummer.Start.seven_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.single_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.double_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.unique_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.unique_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Sharp.lean
+'Plummer.Sharp.three_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Seven.lean
+'Plummer.Sharp.seven_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Triangle.lean
+PASS Intrinsic.lean
+'Plummer.Triangle.Root.nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Cut.lean
+PASS Similarity.lean
+PASS GlobalBoundary.lean
+'Plummer.Triangle.Root.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Forces.lean
+PASS Physical.lean
+'Plummer.Triangle.Root.unique_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Barycentric.lean
+'Plummer.mass_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RealLift.lean
+'Plummer.Triangle.lift_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.physical_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Perturb.lean
+PASS Generic.lean
+'Plummer.Continuation.regular_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ImplicitRoots.lean
+'Plummer.Continuation.local_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS CountLocal.lean
+'Plummer.Continuation.closed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ArcCount.lean
+'Plummer.Continuation.arc_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Transport.lean
+'Plummer.Continuation.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Anchor.lean
+'Plummer.Continuation.no_stop_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Persistence.lean
+'Plummer.Continuation.isolated_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Quadratic.lean
+PASS Eliminant.lean
+PASS Projection.lean
+'Plummer.Triangle.Root.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FiniteFiber.lean
+'Plummer.Triangle.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS System.lean
+'Plummer.Triangle.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Gauge.lean
+'Plummer.Triangle.Data.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Segment.lean
+'Plummer.Triangle.control_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.count_of_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Deform.lean
+'Plummer.Triangle.from_equilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SupportLimit.lean
+'Plummer.Seed.Support.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SeedFiber.lean
+'Plummer.Seed.seven_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SeedJacobian.lean
+'Plummer.Seed.jac_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SeedLocal.lean
+'Plummer.Seed.base_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.no_eight_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SeedPerturb.lean
+'Plummer.Seed.ratios_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SeedLift.lean
+'Plummer.Seed.small_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SeedEntry.lean
+'Plummer.Seed.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Theorem.lean
+'Plummer.at_most_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PC91484.lean
+'Plummer.example_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.PC91484' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Statement.lean
+'three_plummer_spheres' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 54 modules and 55 axiom reports.
+
+$ lean --trust=0 -j3 -DwarningAsError=true PlummerSeven.lean
+'Plummer.Frame.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Lift.normalizedBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.vector_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Normalized.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Normalized.unique_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.impossible_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.eliminate_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.scaled_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.no_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Compact.Family.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.no_zero_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.line_at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.seven_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.single_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.double_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.unique_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Start.unique_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Sharp.three_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Sharp.seven_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.Root.nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.Root.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.Root.unique_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.mass_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.lift_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.physical_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.regular_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.local_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.closed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.arc_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.no_stop_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.isolated_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Continuation.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.Root.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.Data.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.control_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.count_of_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Triangle.from_equilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.Support.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.seven_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.jac_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.base_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.no_eight_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.ratios_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.small_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.Seed.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.at_most_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.example_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plummer.PC91484' depends on axioms: [propext, Classical.choice, Quot.sound]
+'three_plummer_spheres' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fresh build with -o PlummerSeven.olean in a separate directory reproduced all 55 reports.
+The two audit files were copied into the same directory for these checks.
+
+$ lean -DwarningAsError=true Problem.lean
+'PC_91484_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean --run Replay.lean
+Excluded 259 compiler runtime entries. No proof declaration references them.
+Replaying 1152 safe declarations from the combined proof.
+Checked theorem Plummer.at_most_seven
+Checked theorem Plummer.example_exact
+Checked theorem Plummer.PC91484
+Checked theorem three_plummer_spheres
+Kernel replay passed. Theorem declarations including generated lemmas: 802.

@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=25mm,outer=25mm,top=23mm,bottom=23mm,headheight=14pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{fancyhdr,xcolor}
+\usepackage{hyperref}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=Microsoft YaHei Bold]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\newcommand\headtopic{数学物理}
+\newcommand\footnoteText{三个 Plummer 球的引力平衡点}
+\newcommand\affiliation{独立研究者}
+\newcommand\status{研究手稿，供独立审阅}
+
+\definecolor{ink}{HTML}{132B3C}
+\definecolor{teal}{HTML}{075B64}
+\definecolor{graytone}{HTML}{475A68}
+\definecolor{rulegray}{HTML}{B7C9CE}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Tianle Shi},pdftitle={三个 Plummer 球的引力平衡点至多有七个},pdfsubject={PC-91484, Mathematical Physics}}
+\setlength\parindent{0pt}
+\setlength\parskip{4.5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.12}
+\setlength\abovedisplayskip{7pt plus 2pt minus 3pt}
+\setlength\belowdisplayskip{7pt plus 2pt minus 3pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{4pt}
+\emergencystretch=2.2em
+\raggedbottom
+\widowpenalty=7500
+\clubpenalty=7500
+\displaywidowpenalty=7500
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}\textbf{PC-91484}\hspace{9pt}\textcolor{graytone}{\headtopic}}
+\fancyhead[R]{\sffamily\footnotesize\color{graytone}Tianle Shi}
+\fancyfoot[L]{\sffamily\footnotesize\color{graytone}\footnoteText}
+\fancyfoot[R]{\sffamily\small\color{teal}\textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height 0.45pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-12pt plus -3pt minus -3pt}{5pt}{\normalfont\sffamily\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-9pt plus -2pt minus -2pt}{3pt}{\normalfont\sffamily\large\bfseries\color{teal}}}
+\makeatother
+\begin{document}
+\begin{center}
+  {\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}三个 Plummer 球的引力平衡点至多有七个\par}
+  \vspace{6pt}
+  {\large Tianle Shi}\enspace{\small\color{graytone}\affiliation}\par
+  {\small\color{graytone}\href{https://openrsi.foundation/openrsi-physics/commons/p/PC-091484/}{Physics Commons PC-91484}\enspace $\cdot$\enspace\status}
+\end{center}
+\vspace{1pt}
+
+\textbf{摘要}\quad{}给定三个不共线的固定球心、任意正质量和同一个正核半径，本文证明实平衡点的个数至多为七，并给出达到七个的构型。证明的关键在于引入三个复变量，各限制在一个张角为 $2\pi/3$ 的扇形内。若有复零点碰到扇形边界，三个质量之间必然极不平衡，足以保证在当前半径及所有更大半径下，实平衡点均唯一。由此可以从两个质量趋于零的极限开始计数。极限构型一共给出 $1+2+2+2$ 种可能。证明涵盖退化点，无需依赖数值搜根。上界和取等构型也都已用 Lean 4 形式化证明。
+
+\section*{1. 问题与证明思路}
+
+设 $p_1,p_2,p_3$ 为 $\mathbb{R}^3$ 中不共线的三点，各球质量 $m_1,m_2,m_3>0$，共同的核半径为 $h>0$，记 $H=h^2$。三个球心固定，系统没有旋转和附加外场。取引力常数为一，单位质量的引力势为 $-U(P)$，其中
+\begin{equation*}
+U(P)=\sum_{j=1}^3\frac{m_j}{\sqrt{H+|P-p_j|^2}}.
+\end{equation*}
+
+\textbf{定理}\quad{}方程
+\begin{equation*}
+\nabla U(P)=\sum_{j=1}^3\frac{m_j(p_j-P)}{(H+|P-p_j|^2)^{3/2}}=0
+\tag{1}
+\end{equation*}
+
+至多有七个不同的实解。退化点各计一次。这个上界可以达到。
+
+由式 (1)，每个解都可以写成三个球心的严格正凸组合，对应系数正比于 $m_j(H+|P-p_j|^2)^{-3/2}$。所以只需在三个球心所在的平面内计数。以下把该平面等距地看成 $\mathbb{R}^2$。
+
+从 Zhang 和 Cui 的代数表示 [1] 出发，本文对每个重心坐标取一个立方根，再用三个立方根的辐角限定计数范围。所有正实解都落在这个范围内。最需要处理的情况是复解在改变参数时可能出入计数区域。我们将证明，只要复解碰到边界，质量和半径就必须满足两个很强的不等式。
+
+第 2 节先证明这两个不等式足以保证实解唯一。第 3、4 节从边界零点推出这两个不等式。第 5、6 节处理复零点的计数、退化和极限。第 7 节把各步连接起来，并给出达到七个平衡点的例子。
+
+\section*{2. 多项式方程组与实解唯一性}
+
+\subsection*{2.1. 选取扇形}
+
+用 $m_3$ 归一化质量，令 $b_j=(m_j/m_3)^{2/3}$，所以 $b_3=1$。引入复变量 $s=(s_1,s_2,s_3)$，记
+\begin{equation*}
+\lambda_j=s_j^3,\qquad P=\sum_j\lambda_j p_j,\qquad
+R_j=H+(P-p_j)\cdot(P-p_j).
+\end{equation*}
+
+此处的点积按\textbf{双线性}延拓到复数域，计算时不取共轭。定义多项式映射
+\begin{equation*}
+F(s)=\left(\sum_j s_j^3-1,\
+s_1^2 R_1-b_1s_3^2R_3,\
+s_2^2 R_2-b_2s_3^2R_3\right).
+\tag{2}
+\end{equation*}
+
+在其零点处，$s_j^2R_j=b_j K$，其中 $K=s_3^2R_3$。取开扇形
+\begin{equation*}
+\mathcal{S}=\{z\ne0:|\arg z|<\pi/3\}.
+\end{equation*}
+
+将 $m_jR_j^{-3/2}$ 归一化为总和为一的重心坐标，再取正实立方根，每个式 (1) 的解都唯一对应于式 (2) 的一个正实零点。反过来，式 (2) 的每个正实零点也都给出式 (1) 的解。这里用到了三个球心不共线所保证的重心坐标唯一性。
+
+质量均为正时，式 (2) 的任何零点都满足 $K\ne0$ 且 $s_j\ne0$。若 $K=0$，则所有 $\lambda_j\ne0$ 的指标都满足 $R_j=0$。只有一个非零坐标时会得到 $H=0$。有两个时，$P$ 位于相应两点的复仿射直线上，等距条件迫使它是实中点。三个坐标全非零时，距离平方相减给出实的非奇异线性方程组，因此 $P$ 是实外心。三种情况都与 $H>0$ 矛盾。即使允许 $b_1,b_2$ 取零，这个论证仍能排除 $K=0$。
+
+\subsection*{2.2. 一个质量占优时}
+
+记三个球心之间的最大距离为 $D$。固定某个指标 $j$，令 $\rho=\sum_{i\ne j}m_i/m_j$。我们将用到如下唯一性条件
+\begin{equation*}
+\rho<\frac18,\qquad \rho\,\frac{D^2}{H}<\frac54 .
+\tag{3}
+\end{equation*}
+
+式 (3) 中的量不随单位变换而改变。固定球心和质量并增大 $H$ 时，两条不等式仍然成立。
+
+\textbf{引理 1}\quad{}若式 (3) 成立，则式 (1) 恰有一个实解。
+
+\textbf{证明}\quad{}用 $h$ 和 $m_j$ 分别作为长度与质量单位，记平衡点到第 $j$ 个球心的无量纲距离为 $r$。单位质量产生的力的大小为 $f(r)=r/(1+r^2)^{3/2}$，在 $r=1/\sqrt2$ 处达到最大值 $2/(3\sqrt3)$。由力的平衡可得
+\begin{equation*}
+f(r)\le \frac{2\rho}{3\sqrt3}.
+\end{equation*}
+
+在 $[1/2,\sqrt2]$ 上，两个端点的函数值都大于右侧，区间内部没有极小值。若 $r\ge\sqrt2$，由凸包性质可知 $r\le D/h$，于是
+\begin{equation*}
+(2/3)^{3/2}\le r^2 f(r)
+\le \frac{2\rho D^2}{3\sqrt3 H}< \frac{5}{6\sqrt3},
+\end{equation*}
+
+这与 $4\sqrt2>5$ 矛盾，故每个平衡点都满足 $r<1/2$。
+
+在距离为 $r$ 的位置，单位质量对 $U$ 的海森矩阵的贡献具有最大特征值 $(2r^2-1)/(1+r^2)^{5/2}$。它处处不超过 $1$，在 $r<1/2$ 时小于 $-1/4$。结合 $\rho<1/8$ 可知 $U$ 在此球内严格凹，所以至多存在一个平衡点。又因 $U$ 为正且在无穷远处趋于零，它一定能取得最大值，因此平衡点存在。$\square$
+
+\section*{3. 边界零点的几何条件}
+
+\textbf{引理 2（边界引理）}\quad{}设三个质量为正。若 $F$ 在 $\overline{\mathcal{S}}^{\,3}$ 内有一个零点，且至少一个坐标位于扇形边界，则存在一个指标 $j$ 使式 (3) 成立。
+
+本节和第 4 节一起证明这一引理。其间的坐标变换和尺度选择均保持式 (3) 不变。
+
+\subsection*{3.1. 边界处的坐标}
+
+同时重排球心与质量的编号，必要时相应调整公共乘子 $K$，使边界坐标为 $s_1$。必要时对所有变量取共轭，从而 $\arg s_1=\pi/3$。于是 $\lambda_1=-r$，其中 $r>0$。另两个重心坐标不能同时为实数，否则 $P$ 为实点、所有 $R_j$ 均为正，且至少一个 $\lambda_j$ 为正，这与各 $s_j^2R_j$ 的辐角必须相同矛盾。由于 $\lambda_j$ 的总和为一，另两个坐标的虚部非零且互为相反数。选定编号使
+\begin{equation*}
+a=\arg\lambda_2\in(0,\pi),\qquad
+-b=\arg\lambda_3\in(-\pi,0).
+\end{equation*}
+
+无下标的 $b$ 表示角度。置 $A=\cot a$、$B=\cot b$。由 $\lambda_2+\lambda_3=1+r>0$ 可知 $A+B>0$。又 $\cot a+\cot b=\sin(a+b)/(\sin a\sin b)$，所以 $a+b<\pi$。
+
+点 $P$ 的虚部为 $(\operatorname{Im}\lambda_2)(p_2-p_3)$。平移 $-\operatorname{Re}P$，旋转并缩放，使 $P=(i,0)$。此时三个球心可写为
+\begin{equation*}
+p_1=(d,(1+r)\ell),\quad p_2=(e,r\ell),\quad
+p_3=(f,r\ell),\qquad e>f,\quad \ell\ne0 .
+\end{equation*}
+
+事实上，后两个球心的纵坐标相等，再由纵向的重心方程可得它们与有向高度 $\ell$ 的关系。记 $L=e-f$。由横向的重心方程可得
+\begin{equation*}
+\lambda_2=\frac{A+i}{L},\qquad \lambda_3=\frac{B-i}{L},\qquad
+A=r d-(1+r)f,\qquad B=(1+r)e-r d.
+\tag{4}
+\end{equation*}
+
+仍以 $H$ 表示新单位下的半径平方，并记
+\begin{equation*}
+t=H+r^2\ell^2-1,\qquad T=t+(1+2r)\ell^2>t.
+\end{equation*}
+
+令 $Z_j=\overline{R_j}$，则
+\begin{equation*}
+Z_1=d^2+T+2id,\quad Z_2=e^2+t+2ie,\quad Z_3=f^2+t+2if.
+\tag{5}
+\end{equation*}
+
+以 $\psi_j$ 表示 $Z_j$ 的主辐角。由于 $s_1,s_2,s_3$ 的辐角为 $\pi/3,a/3,-b/3$，而式 (2) 给出 $\psi_j\equiv 2\arg s_j-\arg K$，故模 $2\pi$ 有
+\begin{equation*}
+\psi_2-\psi_3\equiv p=\frac{2(a+b)}3,\qquad
+\psi_1-\psi_2\equiv \delta=\frac{2(\pi-a)}3.
+\tag{6}
+\end{equation*}
+
+$p,\delta$ 都严格介于零和 $2\pi/3$ 之间。特别地，
+\begin{equation*}
+0<\operatorname{Im}(Z_2\overline{Z_3})=2(e-f)(t-ef),
+\qquad t>ef .
+\tag{7}
+\end{equation*}
+
+\subsection*{3.2. 排除 $t\le0$}
+
+假设 $t\le0$。由式 (7) 得 $e>0>f$。置 $u=\psi_2$、$v=-\psi_3$。两者均属于 $(0,\pi)$，故其和小于 $2\pi$，由式 (6) 可知 $u+v=p$。这里反余切的值域取 $(0,\pi)$。式 (5) 给出
+\begin{equation*}
+u>\operatorname{arccot}e,\qquad v>\operatorname{arccot}(-f).
+\tag{8}
+\end{equation*}
+
+例如 $\cot u=(e^2+t)/(2e)<e$。当 $s>0$ 时，$\arg(s^2+t+2is)$ 对 $s$ 和 $t$ 的偏导数具有公共正分母 $(s^2+t)^2+4s^2$，分子分别为 $2(t-s^2)$ 和 $-2s$。因此在 $t\le0$ 时辐角随 $s$ 严格递减。固定 $s>0$ 时，增大 $t$ 也会使辐角严格减小。
+
+若 $d\ge0$，则由式 (4) 有 $A>-f$，故 $a<v$。于是 $u=2(a+b)/3-v<b$。再由式 (8) 得 $B<e$，式 (4) 给出 $d>e$。利用刚才的单调性可知 $0<\psi_1<u$，这与式 (6) 矛盾。
+
+若 $d<0$，则 $B>e$，因此 $b<u$ 且 $v<a$。现在 $A<-f$，式 (4) 给出 $d<f$。将同一单调性用于 $-d>-f>0$，得到 $-v<\psi_1<0$。于是 $-p<\psi_1-\psi_2<0$，也与式 (6) 矛盾。综上，必有 $t>0$。
+
+\subsection*{3.3. 三个角的取值范围}
+
+现在所有 $Z_j$ 的实部为正。式 (6) 中的两条同余式对于主辐角都成为普通等式。特别地，
+\begin{equation*}
+\psi_1-\psi_3=\frac{2\pi}3+\frac{2b}3<\pi .
+\end{equation*}
+
+由此得 $b<\pi/2$、$\psi_1>\pi/6$、$\psi_3<-\pi/6$。因此 $d>0$、$f<0$ 且 $A>-f>0$。又 $B>0$，故由式 (4) 可知 $e>0$。
+
+令 $x=-f>0$，并置 $w=\psi_1$、$u=\psi_2$、$v=-\psi_3$。这三个角均为锐角。由 $a<\pi/2$ 得
+\begin{equation*}
+w>\pi/3+u,\qquad 0<u<\pi/6,\qquad
+b=\tfrac32(w+v)-\pi<v .
+\tag{9}
+\end{equation*}
+
+结合式 (5) 有
+\begin{equation*}
+T=2d\cot w-d^2,\quad
+t=2e\cot u-e^2=2x\cot v-x^2 .
+\tag{10}
+\end{equation*}
+
+特别地，$0<t<T\le\cot^2w<1/3$ 且 $d<2\cot w$。
+
+我们已经知道 $B>\cot v\ge\sqrt t$。若 $e\le\sqrt t$，则 $B>e$ 迫使 $0<d<e$。函数 $s\mapsto\arg(s^2+t+2is)$ 在 $(0,\sqrt t]$ 上递增，因为导数与 $t-s^2$ 同号。在 $d$ 处把 $t$ 增大到 $T$ 又会使角度变小，于是 $w<u$，与式 (9) 矛盾。因此 $e>\sqrt t$，从式 (10) 得
+\begin{equation*}
+e=\cot u+\sqrt{\cot^2u-t}>\sqrt3\cot u>3 .
+\tag{11}
+\end{equation*}
+
+这里用到 $t<1/3$ 且 $\cot^2u>3$，故 $\sqrt{\cot^2u-t}>\sqrt{8/9}\cot u$。由于 $d<2/\sqrt3<e$，式 (4) 给出 $B>e>\cot u$，所以 $b<u$。再由式 (6)、(9) 可得
+\begin{equation*}
+\pi/6<v=2\pi/3+2b/3-w<\pi/3,\qquad
+a=\tfrac32(u+v)-b>v .
+\end{equation*}
+
+现在 $x<A<\cot v$。由式 (10) 可知
+\begin{equation*}
+x=\frac{t}{2\cot v-x}<t\tan v<\sqrt3\cot^2 w.
+\tag{12}
+\end{equation*}
+
+三个球心之间的最大距离为 $D=L=e+x$。事实上，由 $\ell^2<T<1/3$ 和 $d+x<2/\sqrt3+1$ 可知 $|p_1-p_3|<3$。又由 $\ell^2<T=2d\cot w-d^2$ 和 $e>\cot w$ 可知 $(e-d)^2+\ell^2<e^2$。
+
+\section*{4. 从角度估计推到质量估计}
+
+以下完成引理 2 的证明。先由式 (9)、(11)、(12) 得
+\begin{equation*}
+\frac{x}{e}<\cot^2 w\,\tan(w-\pi/3)
+=\frac{j^2(1-j)}{\sqrt3(3+j)}<\frac1{30},
+\qquad j=\sqrt3\cot w\in(0,1).
+\tag{13}
+\end{equation*}
+
+最后一步用到恒等式 $4-27j^2(1-j)=(3j+1)(3j-2)^2$。
+
+再置 $z=\cos w\in(0,1/2)$。由于 $a=\pi-\tfrac32(w-u)>\pi-3w/2$ 且 $a<\pi/2$，有
+\begin{equation*}
+\cot a\cot w<-\cot(3w/2)\cot w
+=\frac{z(1-2z)}{(1+2z)(1-z)}\le\frac19 .
+\tag{14}
+\end{equation*}
+
+最后一个不等式等价于 $(1-4z)^2\ge0$。由 $A=rd+(1+r)x$ 可得
+\begin{equation*}
+r^2\ell^2<rT/2<rd\cot w<1/9,\qquad H=1+t-r^2\ell^2>8/9 .
+\tag{15}
+\end{equation*}
+
+最后考虑以下两个量，证明它们均小于一。
+\begin{equation*}
+C_1=\frac{\cos a\,|Z_1|^{3/2}}{d},
+\qquad
+C_3=\frac{\cos a\,|Z_3|^{3/2}}{x\cos b}.
+\tag{16}
+\end{equation*}
+
+由 $|Z_1|=2d/\sin w$ 和 $d<2\cot w$ 得
+\begin{equation*}
+C_1^2<\frac{16\cos^2a\cos w}{\sin^4 w}
+\le\frac{8z(1-2z)^2}{(1+z)(1-z)^2}\le\frac34.
+\end{equation*}
+
+中间一步用了 $\cos a<-\cos(3w/2)$。最后一步来自恒等式
+\begin{equation*}
+3(1+z)(1-z)^2-32z(1-2z)^2=(1-5z)^2(3-5z)\ge0 .
+\end{equation*}
+
+对 $C_3$，由 $|Z_3|=2x/\sin v$ 和式 (12) 得
+\begin{equation*}
+C_3^2<\frac{8\cos^2 a\,\cot^2w}{\sin^2v\cos v\cos^2b}<1 .
+\end{equation*}
+
+这是因为 $\cos a\cot w\le\cot a\cot w<1/9$，$\sin v,\cos v>1/2$，并且 $\cot b=B>3$ 保证 $\cos b>8/9$。
+
+对式 (2) 取模可知 $m_j\propto|\lambda_j||Z_j|^{3/2}$。由式 (4)，$|\lambda_2|=1/(D\sin a)$ 且 $|\lambda_3|=1/(D\sin b)$。此外
+\begin{equation*}
+\frac{1}{D\sin b}=\frac{B}{D\cos b}<\frac{1+r}{\cos b},
+\qquad |Z_2|>e^2 .
+\end{equation*}
+
+令 $\rho=(m_1+m_3)/m_2$，于是
+\begin{equation*}
+\begin{aligned}
+\rho D^2
+&< (1+x/e)^3\sin a
+ \left(r|Z_1|^{3/2}+\frac{1+r}{\cos b}|Z_3|^{3/2}\right)\\
+&=(1+x/e)^3\tan a\left(rd\,C_1+(1+r)x\,C_3\right)\\
+&<(31/30)^3\tan a\,\big(rd+(1+r)x\big)
+=(31/30)^3<10/9 .
+\end{aligned}
+\end{equation*}
+
+因为 $D>3$ 且 $H>8/9$，所以 $\rho<10/81<1/8$ 且 $\rho D^2/H<5/4$。两者都不随尺度变换而改变。引理 2 得证。$\square$
+
+\section*{5. 紧性与计数，包括退化零点}
+
+\subsection*{5.1. 正质量时零点有限}
+
+沿用文献 [1] 第 1 节的思路，以下在式 (2) 的变量中证明有限性。取齐次坐标，记
+\begin{equation*}
+S=\sum s_i^3,\qquad W=\sum s_i^3p_i,\qquad
+Q_i=(W-Sp_i)\cdot(W-Sp_i)+HS^2 .
+\end{equation*}
+
+两个射影方程为 $s_i^2Q_i=b_i s_3^2Q_3$，其中 $i=1,2$。它们在直线 $s_3=0$ 上没有公共零点。若 $S\ne0$，可归一化为 $S=1$，应用第 2.1 节关于非零坐标的论证。若 $S=0$，则 $W=s_1^3(p_1-p_2)$ 是非零实向量的非零复数倍，故 $Q_1=W\cdot W\ne0$。
+
+因此两个齐次多项式没有公共曲线分支，因为复射影平面上的每条正次数曲线都与这条直线相交。等价地，若有公共齐次因子，将其限制到该直线上得到的二元齐次式要么有射影零点，要么恒等于零。由平面贝祖定理，公共零点有限。每个满足 $S\ne0$ 的射影点恰有三种归一化到 $S=1$ 的方式。
+
+\subsection*{5.2. 闭扇形中的零点不能逃向无穷远}
+
+\textbf{引理 3}\quad{}在由不共线的球心及 $H>0$、$b_1,b_2\ge0$、$b_3=1$ 组成的任意紧参数集上，式 (2) 在 $\overline{\mathcal{S}}^{\,3}$ 中的零点一致有界。
+
+\textbf{证明}\quad{}假设结论不成立。取数据收敛的子列，使 $M=\max_j|s_j|\to\infty$。令 $\sigma_j=s_j/M$，$W=\sum \sigma_j^3p_j$。再取子列使 $\sigma_j\to q_j$，$W\to W_0$。于是 $\max |q_j|=1$ 且 $\sum q_j^3=0$。以下涉及 $q_j$ 的表达式使用极限参数。
+
+系数 $q_i^2-b_i q_3^2$ 中至少有一个不为零。否则 $q_3\ne0$，每个 $q_i$ 都是 $q_3$ 的非负实数倍，因为两个方向相反的非零向量不可能同时落在闭扇形内。这与 $\sum q_j^3=0$ 矛盾。
+
+令 $\beta=M^3 W\cdot W$。由于 $P=M^3W$，将方程除以 $M^5$ 得
+\begin{equation*}
+\sigma_i^2\left(\beta-2p_i\cdot W+\frac{|p_i|^2+H}{M^3}\right)
+=b_i\sigma_3^2\left(\beta-2p_3\cdot W+\frac{|p_3|^2+H}{M^3}\right).
+\end{equation*}
+
+由刚证明的非零极限系数可知 $\beta$ 有界。取子列使其趋于 $\beta_0$，特别地 $W_0\cdot W_0=0$。由于 $\sum q_i^3=0$ 而 $q_i$ 不全为零，仿射无关性保证 $W_0\ne0$。此外，每个 $q_i$ 都不为零，否则只有两个非零坐标，$W_0$ 必是一个实差向量的非零复数倍，点积平方不可能为零。
+
+取极限后，存在 $\tau\in\mathbb{C}$ 使
+\begin{equation*}
+q_i^2(\beta_0-2p_i\cdot W_0)=b_i\tau\qquad (i=1,2,3).
+\end{equation*}
+
+分别乘以 $q_i$ 后求和。左侧为零，而 $b_3=1$ 且 $q_3\ne0$ 保证 $\operatorname{Re}\sum b_i q_i>0$。因此 $\tau=0$。此时各式相减可知，在复化平面中，$W_0$ 与球心的两个线性无关的差向量都正交，必有 $W_0=0$，矛盾。$\square$
+
+\subsection*{5.3. 用拓扑度处理退化零点}
+
+对质量为正且扇形边界上没有零点的数据，取一个足够大的开球，使闭扇形内的所有零点都在球内部。把 $\mathbb{C}^3$ 视为 $\mathbb{R}^6$，在这个球与 $\mathcal{S}^3$ 的交集上计算 $F$ 在零处的布劳威尔拓扑度。引理 3 保证对一整条紧的参数路径可以使用同一个球。只要零点不经过扇形的边界，这个拓扑度就在整条路径上保持不变。
+
+每个孤立零点对拓扑度的贡献至少为一。为涵盖奇异零点，我们说明细节。$F$ 的复雅可比行列式是非零多项式，它在 $(u,u,1)$ 处展开的首项为
+\begin{equation*}
+12u^2(H+|p_3-p_1|^2)(H+|p_3-p_2|^2)+O(u^3).
+\end{equation*}
+
+雅可比矩阵的第一行为 $(3u^2,3u^2,3)$。记 $R_j^0=R_j(0,0,1)$，则后两行的前两列构成的矩阵为 $2u\,\mathrm{diag}(R_1^0,R_2^0)+O(u^2)$。因此非奇异点稠密。用一个小球隔离任一零点，边界的像与零保持正距离。取球内趋向该零点的非奇异点，由逆函数定理，它们的像各有一个开邻域，其内的值在小球中均能取到。由萨德定理，可在这些邻域内选到任意接近零的正则值。它在该球上的拓扑度与零相同，并至少有一个原像。每个正则原像的实雅可比行列式都是 $|\det_{\mathbb{C}}DF|^2>0$。由拓扑度的正则值计算公式和可加性 [2]，结论成立。特别地，单零点恰好贡献一。
+
+这说明只要扇形边界上没有零点，不同实平衡点的个数就不超过拓扑度。证明没有假定退化实平衡点在实参数扰动后仍然存在。
+
+\newpage
+\section*{6. 起始计数}
+
+取等边三角形 $p_1=(-1,0)$、$p_2=(1,0)$、$p_3=(0,\sqrt3)$，令 $H=1$，并取 $m_1=m_2=\varepsilon^3$、$m_3=1$。我们将证明，当 $\varepsilon>0$ 充分小时，闭扇形内至多有七个零点，而且都是单零点。
+
+由引理 3，可以考虑 $\varepsilon=0$ 时的极限。第 2.1 节保证极限零点满足 $s_3^2R_3\ne0$。对 $i=1,2$，必有 $\lambda_i=0$ 或 $R_i=0$。以下按 $\lambda_1,\lambda_2$ 的非零情况分类。
+
+\par\hangindent=1.3em\hangafter=1\makebox[1.3em][l]{\textcolor{teal}{\small$\bullet$}}\textbf{两者均为零。} 此时 $\lambda_3=1$。
+\par\hangindent=1.3em\hangafter=1\makebox[1.3em][l]{\textcolor{teal}{\small$\bullet$}}\textbf{只有 $\lambda_i$ 非零。} 在直线 $P=p_3+\lambda_i(p_i-p_3)$ 上，方程为 $1+4(1-\lambda_i)^2=0$，给出 $\lambda_i=1\pm \mathrm i/2$，其中 $\mathrm i=\sqrt{-1}$。两个指标各有两种选择。另一个零坐标对应的 $R_j$ 非零，因为 $P$ 是 $p_i$ 加上纯虚单位向量，故 $\operatorname{Re}R_j=|p_i-p_j|^2>0$。
+\par\hangindent=1.3em\hangafter=1\makebox[1.3em][l]{\textcolor{teal}{\small$\bullet$}}\textbf{两者均非零。} 由 $R_1=R_2=0$ 两式相减得第一坐标为零，进而有 $P=(0,\pm \mathrm i\sqrt2)$。对应的两组重心坐标满足 $\lambda_3=\pm \mathrm i\sqrt{2/3}$，$\lambda_1=\lambda_2=(1-\lambda_3)/2$。
+
+以上 $1+2+2+2$ 种可能中，所有非零重心坐标都避开了负实轴，各自在闭扇形中恰有一个立方根。若 $\lambda_j=0$，则相应的 $R_j\ne0$。
+
+还需排除重根分裂造成的额外计数。若极限处 $s_i=0$，原方程有一个二重因子。对 $i=1,2$ 引入两个复变量 $y_i=\varepsilon/s_i$，保留第一式 $\sum s_j^3=1$，其余四个方程写为
+\begin{equation*}
+s_i y_i=\varepsilon,\qquad R_i=y_i^2 K,\qquad K=s_3^2 R_3,\qquad i=1,2 .
+\end{equation*}
+
+当 $\varepsilon>0$ 时，$y_i$ 均在闭扇形内。因为 $K$ 的极限非零，故沿收敛的零点序列，$y_i$ 也是有界的。在极限处，若 $s_i\ne0$，则 $y_i=0$。若 $s_i=0$，则 $y_i^2=R_i/K\ne0$，两个互为相反数的平方根中至多有一个位于闭扇形内。因此增广方程组仍至多有七个允许的极限。
+
+下面证明每个极限处关于五个未知量的雅可比矩阵都可逆。取其核中的任意向量。对 $i=1,2$，当极限中 $s_i=0$ 时，因 $y_i\ne0$，由 $s_i y_i=0$ 微分得 $ds_i=0$。当 $s_i\ne0$ 时同理得 $dy_i=0$，进而 $dR_i=0$。利用 $\lambda_3=1-\lambda_1-\lambda_2$ 和 $d\lambda_i=3s_i^2 ds_i$，若只有一个非零指标，它的距离方程对 $\lambda_i$ 的导数为 $8(\lambda_i-1)\ne0$。若两者均非零，对应的两行在平面坐标中为 $2(P-p_1)$ 和 $2(P-p_2)$，在所列点处线性无关。重心坐标与平面坐标之间的仿射变换可逆。
+
+于是所有 $d\lambda_j$ 均为零，所有 $ds_j$ 也为零，其中用到了 $s_3\ne0$。故 $dK=0$。对于 $s_i=0$ 的指标，余下的方程化为 $2y_iK\,dy_i=0$，因此也有 $dy_i=0$。
+
+由隐函数定理，每个允许的极限附近至多有一个根，且增广雅可比矩阵可逆。当 $\varepsilon>0$ 时，消去 $y_i$ 的过程是正则的，余下的方程与式 (2) 只相差非零因子，因此原方程组的这些根也是单零点。由紧性，不可能有其他根沿 $\varepsilon\to0^+$ 出现。
+
+最后检查起始数据的扇形边界。按第 3.3 节，若有边界零点，在相应归一化下必有 $|p_1-p_3|<3<D$，这排除了等边三角形。因此等边三角形在任意正质量和正半径下都没有边界零点，起始数据的拓扑度至多为七。
+
+\newpage
+\section*{7. 延拓和上界的可达性}
+
+对于目标构型，若某个质量满足式 (3)，则由引理 1 得到唯一性。否则，保持质量、$H$ 和直径 $D$ 不变，让三角形逐渐变为等边三角形。设三条边长的平方为 $A,B,C$，记 $M=D^2$。对每个边长平方 $X$ 取 $X_t=(1-t)X+tM$，其中 $0\le t\le1$。最大值始终为 $M$。沿途三角形的面积平方乘以十六为
+\begin{equation*}
+\begin{aligned}
+4A_tB_t-(A_t+B_t-C_t)^2
+&=(1-t)^2\big(4AB-(A+B-C)^2\big)\\
+&\quad+2t(1-t)M(A+B+C)+3t^2M^2>0 .
+\end{aligned}
+\end{equation*}
+
+所以三角形始终非退化。可以把一条边的端点放在原点，使这条边沿横轴正方向，第三个顶点在上半平面，由此连续选取各球心。因为式 (3) 沿途对每个质量均不成立，引理 2 排除了边界零点，拓扑度不变。
+
+到达等边三角形后，保持等边形状，沿正值路径改变边长、质量和 $H$，直至第 6 节的起始数据。这条路径也没有边界零点。因此目标构型的拓扑度至多为七。由第 5.3 节，不同实平衡点的个数也至多为七。
+
+为说明七可以达到，在外接圆半径为一、中心为原点的等边三角形三个顶点处取相同的单位质量，令 $H=1/4$。原点为平衡点。沿指向某个顶点的单位向量取有向距离 $s$，由反射对称性，力的计算归结为标量函数
+\begin{equation*}
+g(s)=\frac{1-s}{((1-s)^2+H)^{3/2}}
+-\frac{1+2s}{(1+s+s^2+H)^{3/2}} .
+\end{equation*}
+
+有 $g(-1/2)>0$、$g(1)<0$、$g(0)=0$，并且 $g'(0)=3(1/2-H)/(1+H)^{5/2}>0$。因此在 $(-1/2,0)$ 与 $(0,1)$ 内各有一个根。将这两个点分别旋转 $2\pi/3$ 和 $4\pi/3$ 得到六个不同的非中心点。加上中心，恰有七个平衡点。$\square$
+
+\section*{8. 资料与说明}
+
+\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{[1]}Xinglang Zhang 和 Zhiqing Cui，\href{https://github.com/DelicateNorman/three-plummer-equilibria/blob/4a7a753e868e09f75d553d1c1a311823dbd15fca/proof.md}{三个 Plummer 球的平衡点}，尤其是第 1、5 节。\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/14386}{原题提案}。本文的实数降维、第 5.1 节用到的射影方程和达到上界的等边三角形构型都来自该文。
+\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{[2]}P. Benevieri、M. Furi、M. P. Pera 和 M. Spadini，\href{https://arxiv.org/abs/2304.06463}{欧氏空间中的拓扑度导论}，第 3 节，用于拓扑度的标准性质。
+
+先前的研究包括 \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15359}{Zequn Xie 的小半径结果}、\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15440}{Shi Tianle 对半径范围的扩展}以及\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15640}{一般上界和特殊形状的研究}。本文不依赖其中的计算机辅助估计。新的论证包括对归一化复扇形计数、证明边界引理并将它用于延拓。附录说明形式化证明的实现方法。贡献者指导 OpenAI Codex 完成推导和验证。本文尚未经过独立同行评审。
+
+\newpage
+\section*{附录\quad{}形式化验证}
+
+Lean 4 定理 \texttt{three\_plummer\_spheres} 在三维欧氏空间中直接写出引力公式。计数使用集合的扩展基数，无限集的基数在这里记为无穷，因此定理同时排除了无限多个平衡点的情形。上界与达到上界的构型均已形式化。代码使用 mathlib v4.12.0，不需要额外的数值证书。它沿用正文的扇形、边界引理和第 7 节的两条路径。下文说明形式化证明在几个关键环节采用的方法。
+
+\subsection*{A.1. 用消元证明有限性}
+
+记三个球心对边的长度平方分别为 $A,B,C$。形式化证明采用
+\begin{equation*}
+R_1=H+C\lambda_2^2+B\lambda_3^2+(B+C-A)\lambda_2\lambda_3
+\end{equation*}
+
+及其循环置换。在 $\sum\lambda_i=1$ 时，这与第 2 节的定义相同。取 $b_i=m_i^{2/3}$，方程写成 $b_3s_i^2R_i=b_i s_3^2 R_3$，无需把第三个质量预先归一化。
+
+设 $z=s_3/s_1$、$y=s_2/s_1$、$X=y^3$。把齐次化后的方程除以 $s_1^8$。将上式及其循环形式中的 $H$ 换成 $H(1+X+z^3)^2$，重心坐标换成 $(1,X,z^3)$，便得到关于 $X$ 的二次式 $Q_i(X)$。原方程推出
+\begin{equation*}
+P=b_3Q_1-b_1z^2Q_3=0,\qquad X^2(b_3Q_2)^3-(b_2z^2Q_3)^3=0.
+\end{equation*}
+
+用第一式对第二式取余，并乘以首项系数的适当幂以消去分母。设 $P=aX^2+bX+c$，余式为 $u+vX$。若有公共根，必有 $au^2-buv+cv^2=0$。这给出关于 $z$ 的多项式条件。在 $z=0$ 时，$P=b_3[H(1+X)^2+CX^2]$ 的首项系数与常数项均非零。若两式有公共根，则第二式要求 $Q_2=H(1+X)^2+C=0$，从而 $X^2=1$，两种符号都不可能。因此消元多项式并非恒零。Lean 也直接验证了它的常数项非零。故比值 $s_3/s_1$ 只有有限种可能，同理 $s_1/s_2$ 也只有有限种。立方和的归一化条件使整体倍数至多有三种选择。
+
+\subsection*{A.2. 在整条路径上同时消除奇异性}
+
+令 $F_t$ 为任一条路径上的多项式映射，$K_0$ 为三个闭扇形的乘积与充分大闭球的交。路径参数可以多项式形式延拓到复数域。$K_0$ 中的零点全在内部，由紧性，作充分小的一致扰动后仍然如此。考虑从映射中减去 $Ls+d$，其中 $L$ 为复 $3\times3$ 矩阵，$d$ 为复三维向量。
+
+若扰动后的零点为奇异点，则存在非零复向量 $v$ 满足 $(DF_t(s)-L)v=0$。任选 $v$ 的一个非零分量并将它归一化为一。给定 $t,s$、向量 $v$ 的另两个分量及矩阵 $L$ 的对应两列，就能确定剩余的一列。零点方程再确定 $d$。因此例外的系数都落在三个光滑映射的像中，其豪斯多夫维数至多为 $1+6+4+12=23$，而系数空间实维数为 $24$。故在所有实参数上都保持零点正则的扰动是稠密的。
+
+\newpage
+\subsection*{A.3. 处理奇异零点}
+
+沿一条扰动后处处正则的路径，存在八个不同零点这一性质由局部反演可知是开的。它也是闭的。由紧性可取八元组的收敛子列，若其中两个点在极限处合并，则与保留参数的局部反演所给出的局部单射性矛盾。把八换成任一正整数，结论相同。
+
+若在起点处所有充分小的正则扰动都产生少于八个零点，则终点也有同样的性质。否则终点的八个正则零点会在一整片开集内持续存在。由稠密性，可在该开集中选取一个令整条路径都正则的扰动，将八个零点带回起点，得到矛盾。这个结论可依次用于第 7 节中的两条路径。
+
+在终点处任取一个可能奇异的零点 $s_0$。由 A.1，可取一个以它为中心的闭球，球内无其他零点，球面上也没有零点。对于任意小的 $\alpha$，只需避开导数的有限个特征值，减去 $\alpha(s-s_0)$ 就能使 $s_0$ 成为正则零点。因此在任意小的扰动范围内，总有一片开集使球内有根。
+
+若某个充分小的仿射扰动使这个球内没有根，由紧性，其附近也没有根。沿直线回到未扰动的映射，球面始终没有根。把前面的传递论证应用于一个根而非八个根，就与上一段的结论矛盾。因此所有充分小的扰动都在球内保留至少一个根。若原有八个不同的零点，可取八个互不相交的这样的球。于是充分小的正则扰动也会有八个零点，与已证结论矛盾。
+
+\subsection*{A.4. 起始计数的稳定性}
+
+对第 6 节的三个方程减去 $\varepsilon^2 P(s)$，其中 $P=(P_0,P_1,P_2)$ 为小的复仿射映射。固定任何 $\varepsilon>0$ 后，这类扰动仍覆盖零的一个邻域。增广方程成为
+\begin{equation*}
+\sum_j s_j^3=1+\varepsilon^2 P_0(s),\qquad
+s_i y_i=\varepsilon,\qquad R_i=y_i^2(K+P_i(s))\quad(i=1,2).
+\end{equation*}
+
+在 $(\varepsilon,P)=(0,0)$ 处，五变量方程的零点就是第 6 节所分析的候选情形，每种至多有一个符合扇形限制的提升，且均正则。在固定的充分大紧区域内，邻近扰动零点处的 $K+P_i$ 的模有一致正下界。否则，取收敛子列将得到 $K=0$ 的极限零点。由此 $y_i$ 也一致有界。局部反演和紧性排除了所有充分小参数下出现八个提升零点的可能。
+
+由引理 3，起始闭球可选得足够大，从而在 $0\le\varepsilon\le1$ 时都包含所有未扰动的闭扇形零点。固定充分小的正 $\varepsilon$，再取任意更大的闭球。两球之间的闭扇形区域内原本没有零点，故在充分小的扰动下也没有零点。这样，在连接两条路径时，对任意足够大的闭球都可以使用起始计数上界。
+
+\end{document}
