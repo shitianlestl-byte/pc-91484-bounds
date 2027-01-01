@@ -1,0 +1,421 @@
+[
+  {
+    "source_created_utc": "2026-12-31T17:50:14.343Z",
+    "source_last_write_utc": "2026-12-31T17:50:31.133Z",
+    "source": "lean/Angles.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T17:51:34.270Z",
+    "source_last_write_utc": "2026-12-31T17:51:34.270Z",
+    "source": "lean/Frame.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T17:52:38.650Z",
+    "source_last_write_utc": "2026-12-31T17:53:37.202Z",
+    "source": "lean/Scale.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T17:54:40.985Z",
+    "source_last_write_utc": "2026-12-31T17:55:06.434Z",
+    "source": "lean/Estimates.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T17:56:10.684Z",
+    "source_last_write_utc": "2026-12-31T17:56:10.685Z",
+    "source": "lean/Mass.lean",
+    "checks": [
+      "boundary"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T17:59:03.956Z",
+    "source_last_write_utc": "2026-12-31T17:59:20.458Z",
+    "source": "lean/Phase.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:01:50.830Z",
+    "source_last_write_utc": "2026-12-31T18:01:50.830Z",
+    "source": "lean/Lift.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:03:12.638Z",
+    "source_last_write_utc": "2026-12-31T18:04:04.627Z",
+    "source": "lean/Boundary.lean",
+    "checks": [
+      "normalizedBoundary"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:06:17.238Z",
+    "source_last_write_utc": "2026-12-31T18:06:39.138Z",
+    "source": "lean/Secant.lean",
+    "checks": [
+      "vector_secant"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:07:27.989Z",
+    "source_last_write_utc": "2026-12-31T18:07:27.989Z",
+    "source": "lean/Dominance.lean",
+    "checks": [
+      "dominant"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:09:21.952Z",
+    "source_last_write_utc": "2026-12-31T18:11:10.451Z",
+    "source": "lean/Escape.lean",
+    "checks": [
+      "coefficient",
+      "impossible_limit"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:14:09.236Z",
+    "source_last_write_utc": "2026-12-31T18:14:09.236Z",
+    "source": "lean/Horizon.lean",
+    "checks": [
+      "eliminate_beta",
+      "scaled_equation",
+      "no_horizon"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:15:23.266Z",
+    "source_last_write_utc": "2026-12-31T18:15:23.267Z",
+    "source": "lean/Start.lean",
+    "checks": [
+      "seven_slots",
+      "single_regular",
+      "double_regular",
+      "unique_square",
+      "unique_cube"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:18:56.021Z",
+    "source_last_write_utc": "2026-12-31T18:19:07.605Z",
+    "source": "lean/Coordinates.lean",
+    "checks": [
+      "boundary",
+      "unique_later"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:20:05.651Z",
+    "source_last_write_utc": "2026-12-31T18:20:24.805Z",
+    "source": "lean/Sharp.lean",
+    "checks": [
+      "three_axes"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:21:09.304Z",
+    "source_last_write_utc": "2026-12-31T18:21:09.304Z",
+    "source": "lean/Seven.lean",
+    "checks": [
+      "seven_distinct"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:22:45.412Z",
+    "source_last_write_utc": "2026-12-31T18:23:14.401Z",
+    "source": "lean/Compact.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:23:52.032Z",
+    "source_last_write_utc": "2026-12-31T18:23:52.033Z",
+    "source": "lean/Uniform.lean",
+    "checks": [
+      "uniform_bound"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:27:42.893Z",
+    "source_last_write_utc": "2026-12-31T18:27:42.893Z",
+    "source": "lean/Nonzero.lean",
+    "checks": [
+      "no_zero_multiplier",
+      "line_at_infinity"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:34:42.235Z",
+    "source_last_write_utc": "2026-12-31T18:34:42.236Z",
+    "source": "lean/Triangle.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:35:17.416Z",
+    "source_last_write_utc": "2026-12-31T18:35:26.739Z",
+    "source": "lean/Intrinsic.lean",
+    "checks": [
+      "Root.nz"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:36:03.115Z",
+    "source_last_write_utc": "2026-12-31T18:36:14.504Z",
+    "source": "lean/Cut.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:36:42.795Z",
+    "source_last_write_utc": "2026-12-31T18:36:51.527Z",
+    "source": "lean/Similarity.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:37:29.251Z",
+    "source_last_write_utc": "2026-12-31T18:37:40.171Z",
+    "source": "lean/GlobalBoundary.lean",
+    "checks": [
+      "boundary"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:38:20.623Z",
+    "source_last_write_utc": "2026-12-31T18:38:51.941Z",
+    "source": "lean/Forces.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:39:20.407Z",
+    "source_last_write_utc": "2026-12-31T18:39:29.838Z",
+    "source": "lean/Physical.lean",
+    "checks": [
+      "Root.unique_later"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:40:05.031Z",
+    "source_last_write_utc": "2026-12-31T18:40:19.947Z",
+    "source": "lean/Barycentric.lean",
+    "checks": [
+      "mass_onto"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:40:58.301Z",
+    "source_last_write_utc": "2026-12-31T18:40:58.302Z",
+    "source": "lean/RealLift.lean",
+    "checks": [
+      "lift_point",
+      "physical_count"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:49:05.486Z",
+    "source_last_write_utc": "2026-12-31T18:50:14.675Z",
+    "source": "lean/Perturb.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:50:40.474Z",
+    "source_last_write_utc": "2026-12-31T18:50:40.474Z",
+    "source": "lean/Generic.lean",
+    "checks": [
+      "regular_dense"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:52:03.008Z",
+    "source_last_write_utc": "2026-12-31T19:05:21.479Z",
+    "source": "lean/ImplicitRoots.lean",
+    "checks": [
+      "local_root"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:53:02.717Z",
+    "source_last_write_utc": "2026-12-31T19:05:21.984Z",
+    "source": "lean/CountLocal.lean",
+    "checks": [
+      "closed_count"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:53:55.096Z",
+    "source_last_write_utc": "2026-12-31T18:53:55.096Z",
+    "source": "lean/ArcCount.lean",
+    "checks": [
+      "arc_count"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:54:40.501Z",
+    "source_last_write_utc": "2026-12-31T18:54:40.501Z",
+    "source": "lean/Transport.lean",
+    "checks": [
+      "transport"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:55:15.102Z",
+    "source_last_write_utc": "2026-12-31T18:55:27.170Z",
+    "source": "lean/Anchor.lean",
+    "checks": [
+      "no_stop_one"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:56:05.325Z",
+    "source_last_write_utc": "2026-12-31T18:56:20.037Z",
+    "source": "lean/Persistence.lean",
+    "checks": [
+      "isolated_persists",
+      "finish"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:57:23.613Z",
+    "source_last_write_utc": "2026-12-31T18:57:23.613Z",
+    "source": "lean/Quadratic.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:57:58.692Z",
+    "source_last_write_utc": "2026-12-31T18:58:14.052Z",
+    "source": "lean/Eliminant.lean",
+    "checks": []
+  },
+  {
+    "source_created_utc": "2026-12-31T18:58:45.411Z",
+    "source_last_write_utc": "2026-12-31T18:58:45.411Z",
+    "source": "lean/Projection.lean",
+    "checks": [
+      "Root.projected"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T18:59:59.179Z",
+    "source_last_write_utc": "2026-12-31T18:59:59.179Z",
+    "source": "lean/FiniteFiber.lean",
+    "checks": [
+      "finite_fiber"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:01:21.764Z",
+    "source_last_write_utc": "2026-12-31T19:01:34.600Z",
+    "source": "lean/System.lean",
+    "checks": [
+      "inward",
+      "real_bound"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:02:23.129Z",
+    "source_last_write_utc": "2026-12-31T19:02:23.129Z",
+    "source": "lean/Gauge.lean",
+    "checks": [
+      "bounded"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:03:07.276Z",
+    "source_last_write_utc": "2026-12-31T19:03:07.277Z",
+    "source": "lean/Segment.lean",
+    "checks": [
+      "control_across",
+      "count_of_control"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:03:40.661Z",
+    "source_last_write_utc": "2026-12-31T19:03:55.501Z",
+    "source": "lean/Deform.lean",
+    "checks": [
+      "from_equilateral"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:06:05.058Z",
+    "source_last_write_utc": "2026-12-31T19:06:05.059Z",
+    "source": "lean/SupportLimit.lean",
+    "checks": [
+      "seven"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:07:00.776Z",
+    "source_last_write_utc": "2026-12-31T19:07:00.777Z",
+    "source": "lean/SeedFiber.lean",
+    "checks": [
+      "seven_limit"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:08:09.954Z",
+    "source_last_write_utc": "2026-12-31T19:08:09.954Z",
+    "source": "lean/SeedJacobian.lean",
+    "checks": [
+      "jac_kernel"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:08:48.635Z",
+    "source_last_write_utc": "2026-12-31T19:08:48.635Z",
+    "source": "lean/SeedLocal.lean",
+    "checks": [
+      "base_simple",
+      "no_eight_near"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:09:40.663Z",
+    "source_last_write_utc": "2026-12-31T19:12:50.348Z",
+    "source": "lean/SeedPerturb.lean",
+    "checks": [
+      "ratios_bounded"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:13:29.544Z",
+    "source_last_write_utc": "2026-12-31T19:13:45.935Z",
+    "source": "lean/SeedLift.lean",
+    "checks": [
+      "small_count"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:13:59.233Z",
+    "source_last_write_utc": "2026-12-31T19:14:16.377Z",
+    "source": "lean/SeedEntry.lean",
+    "checks": [
+      "initial"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:15:27.683Z",
+    "source_last_write_utc": "2026-12-31T19:15:27.683Z",
+    "source": "lean/Theorem.lean",
+    "checks": [
+      "at_most_seven"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:16:15.846Z",
+    "source_last_write_utc": "2026-12-31T19:16:33.780Z",
+    "source": "lean/PC91484.lean",
+    "checks": [
+      "example_exact",
+      "PC91484"
+    ]
+  },
+  {
+    "source_created_utc": "2026-12-31T19:17:03.911Z",
+    "source_last_write_utc": "2026-12-31T19:17:03.911Z",
+    "source": "lean/Statement.lean",
+    "checks": [
+      "three_plummer_spheres"
+    ]
+  }
+]
